@@ -1,0 +1,41 @@
+{
+  "name": "actype-support",
+  "version": "0.1.0",
+  "description": "TypeScript extensions for standard library types, inspired by Ruby's ActiveSupport",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yknx4/actype-support.git"
+  },
+  "license": "MIT",
+  "keywords": [
+    "typescript",
+    "activesupport",
+    "extensions",
+    "prototype",
+    "string",
+    "number",
+    "array",
+    "date"
+  ],
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "bun": ">=1.1.0"
+  },
+  "scripts": {
+    "build": "bun build ./src/index.ts --outdir ./dist --target browser",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "format": "bun x prettier --write .",
+    "lint": "bun x prettier --check ."
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.3.3",
+    "prettier": "^3.1.0"
+  }
+}

@@ -1,0 +1,6 @@
+[build]
+# Bun configuration for building and bundling
+
+[test]
+# Test configuration
+preload = ["./src/index.ts"]

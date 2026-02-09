@@ -1,0 +1,36 @@
+# Source files
+src/
+test_quick.ts
+
+# Config files
+tsconfig.json
+bunfig.toml
+
+# Development files
+.github/
+.gitignore
+README.md
+RUBY_METHODS_GUIDE.md
+SETUP_COMPLETE.md
+TEMPORAL_GUIDE.md
+TEMPORAL_INTEGRATION.md
+
+# Dependency files
+node_modules/
+bun.lock
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Test files
+*.test.ts
+
+# Coverage
+coverage/
