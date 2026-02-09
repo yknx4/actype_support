@@ -197,7 +197,37 @@ describe("Array Extensions", () => {
   describe("present", () => {
     it("should detect non-empty arrays", () => {
       expect([1].present()).toBe(true);
-      expect(([] as number[]).present()).toBe(false);
+      expect(([] as number[]).isPresent()).toBe(false);
+    });
+  });
+
+  describe("many", () => {
+    it("should return true if length > 1", () => {
+      expect([1, 2].many()).toBe(true);
+      expect([1].many()).toBe(false);
+    });
+
+    it("should check condition", () => {
+      expect([1, 2, 3].many((n) => n > 1)).toBe(true);
+      expect([1, 2].many((n) => n > 1)).toBe(false);
+    });
+  });
+
+  describe("toSentence", () => {
+    it("should format empty array", () => {
+      expect([].toSentence()).toBe("");
+    });
+
+    it("should format one element", () => {
+      expect(["a"].toSentence()).toBe("a");
+    });
+
+    it("should format two elements", () => {
+      expect(["a", "b"].toSentence()).toBe("a and b");
+    });
+
+    it("should format multiple elements", () => {
+      expect(["a", "b", "c"].toSentence()).toBe("a, b, and c");
     });
   });
 

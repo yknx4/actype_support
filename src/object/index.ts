@@ -88,6 +88,34 @@ declare global {
      * @param keys Path keys
      */
     dig(...keys: (string | number)[]): any;
+
+    /**
+     * Checks if the object is blank.
+     */
+    isBlank(): boolean;
+
+    /**
+     * Checks if the object is present.
+     */
+    isPresent(): boolean;
+
+    /**
+     * Returns the object itself if it is present, otherwise returns undefined.
+     */
+    presence(): this | undefined;
+
+    /**
+     * Tries to call a method on the object.
+     * @param method Method name
+     * @param args Arguments
+     */
+    try(method: string, ...args: any[]): any;
+
+    /**
+     * Checks if the object is included in the collection.
+     * @param collection Collection to check
+     */
+    isIn(collection: any[] | Set<any> | Map<any, any> | string): boolean;
   }
 }
 
@@ -293,6 +321,43 @@ Object.prototype.dig = function (this: Record<string, any>, ...keys: (string | n
   }
 
   return current;
+};
+
+Object.prototype.isBlank = function (this: any): boolean {
+  if (this === null || this === undefined) return true;
+  if (typeof this === "string") return this.trim().length === 0;
+  if (Array.isArray(this)) return this.length === 0;
+  if (this instanceof Map || this instanceof Set) return this.size === 0;
+  if (typeof this === "object") return Object.keys(this).length === 0;
+  return false;
+};
+
+Object.prototype.isPresent = function (this: any): boolean {
+  return !this.isBlank();
+};
+
+Object.prototype.presence = function (this: any): any {
+  return this.isPresent() ? this : undefined;
+};
+
+Object.prototype.try = function (this: any, method: string, ...args: any[]): any {
+  if (typeof this[method] === "function") {
+    return this[method](...args);
+  }
+  return undefined;
+};
+
+Object.prototype.isIn = function (this: any, collection: any[] | Set<any> | Map<any, any> | string): boolean {
+  if (Array.isArray(collection) || typeof collection === "string") {
+    return collection.includes(this);
+  }
+  if (collection instanceof Set) {
+    return collection.has(this);
+  }
+  if (collection instanceof Map) {
+    return collection.has(this);
+  }
+  return false;
 };
 
 export { };

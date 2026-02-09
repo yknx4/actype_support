@@ -49,4 +49,58 @@ describe("Object Extensions", () => {
             expect(() => obj.assertValidKeys("a")).not.toThrow();
         });
     });
+
+    describe("isBlank", () => {
+        it("should return true for empty object", () => {
+            expect({}.isBlank()).toBe(true);
+        });
+
+        it("should return false for non-empty object", () => {
+            expect({ a: 1 }.isBlank()).toBe(false);
+        });
+    });
+
+    describe("isPresent", () => {
+        it("should return false for empty object", () => {
+            expect({}.isPresent()).toBe(false);
+        });
+
+        it("should return true for non-empty object", () => {
+            expect({ a: 1 }.isPresent()).toBe(true);
+        });
+    });
+
+    describe("presence", () => {
+        it("should return undefined for empty object", () => {
+            expect({}.presence()).toBeUndefined();
+        });
+
+        it("should return itself for non-empty object", () => {
+            const obj = { a: 1 };
+            expect(obj.presence()).toBe(obj);
+        });
+    });
+
+    describe("try", () => {
+        it("should call existing method", () => {
+            const obj = { hello: () => "world" };
+            expect(obj.try("hello")).toBe("world");
+        });
+
+        it("should return undefined for non-existing method", () => {
+            expect({}.try("hello")).toBeUndefined();
+        });
+    });
+
+    describe("isIn", () => {
+        it("should check if in array", () => {
+            expect("a".isIn(["a", "b"] as any)).toBe(true);
+            expect("c".isIn(["a", "b"] as any)).toBe(false);
+        });
+
+        it("should check if in string", () => {
+            expect("a".isIn("abc")).toBe(true);
+            expect("d".isIn("abc")).toBe(false);
+        });
+    });
 });

@@ -149,4 +149,25 @@ describe("String Extensions", () => {
       expect("cities".singularize()).toBe("citie");
     });
   });
+
+  describe("tableize", () => {
+    it("should convert class name to table name", () => {
+      expect("User".tableize()).toBe("users");
+      expect("AdminUser".tableize()).toBe("admin_users");
+    });
+  });
+
+  describe("classify", () => {
+    it("should convert table name to class name", () => {
+      expect("users".classify()).toBe("User");
+      expect("admin_users".classify()).toBe("AdminUser");
+    });
+  });
+
+  describe("foreignKey", () => {
+    it("should create foreign key name", () => {
+      expect("User".foreignKey()).toBe("user_id");
+      expect("User".foreignKey(false)).toBe("userid");
+    });
+  });
 });

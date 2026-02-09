@@ -49,6 +49,86 @@ const date = new Date("2024-01-15");
 console.log(date.daysInQuarter()); // 91
 ```
 
+## Object Extensions
+
+### `isBlank(): boolean`
+Returns true if the object is null, undefined, an empty string, an empty array, or an empty object.
+
+```typescript
+({}).isBlank(); // true
+([1]).isBlank(); // false
+```
+
+### `isPresent(): boolean`
+The opposite of `isBlank()`.
+
+### `presence(): this | undefined`
+Returns the object if it is present, otherwise returns `undefined`.
+
+```typescript
+"".presence(); // undefined
+"hello".presence(); // "hello"
+```
+
+### `try(method: string, ...args: any[]): any`
+Safely calls a method if it exists on the object.
+
+```typescript
+const obj = { sayHello: () => "Hi!" };
+obj.try("sayHello"); // "Hi!"
+obj.try("nonExistent"); // undefined
+```
+
+### `isIn(collection: any[] | Set<any> | Map<any, any> | string): boolean`
+Checks if the object is in the specified collection.
+
+```typescript
+"a".isIn(["a", "b"]); // true
+"a".isIn("abc"); // true
+```
+
+## String Extensions
+
+### `tableize(): string`
+Creates the name of a table from a class name.
+
+```typescript
+"User".tableize(); // "users"
+"AdminUser".tableize(); // "admin_users"
+```
+
+### `classify(): string`
+Create a class name from a plural table name.
+
+```typescript
+"users".classify(); // "User"
+```
+
+### `foreignKey(separateClassNameAndId?: boolean): string`
+Creates a foreign key name from a class name.
+
+```typescript
+"User".foreignKey(); // "user_id"
+"User".foreignKey(false); // "userid"
+```
+
+## Array Extensions
+
+### `many(callback?: (item: T, index: number) => boolean): boolean`
+Returns true if the collection has more than one element.
+
+```typescript
+[1, 2].many(); // true
+[1].many(); // false
+```
+
+### `toSentence(options?: { wordsConnector?: string; lastWordConnector?: string; twoWordsConnector?: string }): string`
+Converts the array into a human-readable sentence.
+
+```typescript
+["a", "b", "c"].toSentence(); // "a, b, and c"
+```
+
 ## Navigation Methods
 
 ### Month Navigation

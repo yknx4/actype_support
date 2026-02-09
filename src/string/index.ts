@@ -98,6 +98,22 @@ declare global {
      * Removes the module part from the constant expression in the string.
      */
     demodulize(): string;
+
+    /**
+     * Creates the name of a table from a class name.
+     */
+    tableize(): string;
+
+    /**
+     * Create a class name from a plural table name.
+     */
+    classify(): string;
+
+    /**
+     * Creates a foreign key name from a class name.
+     * @param separateClassNameAndId Whether to insert an underscore (true) or not (false)
+     */
+    foreignKey(separateClassNameAndId?: boolean): string;
   }
 }
 
@@ -246,6 +262,18 @@ String.prototype.deconstantize = function (): string {
 String.prototype.demodulize = function (): string {
   const lastIndex = this.lastIndexOf("::");
   return lastIndex === -1 ? this.valueOf() : this.substring(lastIndex + 2);
+};
+
+String.prototype.tableize = function (): string {
+  return this.underscore().pluralize();
+};
+
+String.prototype.classify = function (): string {
+  return this.demodulize().singularize().camelize();
+};
+
+String.prototype.foreignKey = function (separateClassNameAndId: boolean = true): string {
+  return this.underscore() + (separateClassNameAndId ? "_id" : "id");
 };
 
 export { };

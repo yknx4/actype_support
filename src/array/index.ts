@@ -220,17 +220,38 @@ declare global {
     /**
      * Checks if array is empty.
      */
-    blank(): boolean;
+    isBlank(): boolean;
 
     /**
      * Checks if array is not empty.
      */
-    present(): boolean;
+    isPresent(): boolean;
 
     /**
      * Checks if array is empty.
      */
     empty(): boolean;
+
+    /**
+     * Alias for isBlank.
+     */
+    blank(): boolean;
+
+    /**
+     * Alias for isPresent.
+     */
+    present(): boolean;
+
+    /**
+     * Returns true if the collection has more than one element.
+     */
+    many(callback?: (item: T, index: number) => boolean): boolean;
+
+    /**
+     * Converts the array into a human-readable sentence.
+     * @param options separator and last_word_connector
+     */
+    toSentence(options?: { wordsConnector?: string; lastWordConnector?: string; twoWordsConnector?: string }): string;
   }
 }
 
@@ -524,16 +545,36 @@ Array.prototype.one = function <T>(callback?: (item: T, index: number) => boolea
   return count === 1;
 };
 
-Array.prototype.blank = function <T>(): boolean {
+Array.prototype.isBlank = function <T>(): boolean {
   return this.length === 0;
 };
 
-Array.prototype.present = function <T>(): boolean {
+Array.prototype.isPresent = function <T>(): boolean {
   return this.length > 0;
 };
 
 Array.prototype.empty = function <T>(): boolean {
   return this.length === 0;
+};
+
+Array.prototype.blank = Array.prototype.isBlank;
+Array.prototype.present = Array.prototype.isPresent;
+
+Array.prototype.many = function <T>(callback?: (item: T, index: number) => boolean): boolean {
+  if (callback === undefined) {
+    return this.length > 1;
+  }
+  return this.filter(callback).length > 1;
+};
+
+Array.prototype.toSentence = function <T>(options?: { wordsConnector?: string; lastWordConnector?: string; twoWordsConnector?: string }): string {
+  const { wordsConnector = ", ", lastWordConnector = ", and ", twoWordsConnector = " and " } = options || {};
+
+  if (this.length === 0) return "";
+  if (this.length === 1) return String(this[0]);
+  if (this.length === 2) return String(this[0]) + twoWordsConnector + String(this[1]);
+
+  return this.slice(0, -1).join(wordsConnector) + lastWordConnector + String(this[this.length - 1]);
 };
 
 export { };
